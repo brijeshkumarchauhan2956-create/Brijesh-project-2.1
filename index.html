@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Smart Campus student utility portal">
+  <title>Smart Campus | Student Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#"><span class="brand-icon">S</span> smart<span>campus</span></a>
+    <p class="nav-caption">WORKSPACE</p>
+    <nav>
+      <a class="nav-link active" href="#overview">▦ <span>Overview</span></a>
+      <a class="nav-link" href="#attendance">◷ <span>Attendance</span></a>
+      <a class="nav-link" href="#tasks">✓ <span>My Tasks</span></a>
+      <a class="nav-link" href="#notes">▤ <span>Study Notes</span></a>
+      <a class="nav-link" href="#exams">▣ <span>Exam Planner</span></a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="tip-card"><b>Study smarter</b><p>Small steps every day make a big difference.</p></div>
+      <div class="profile"><div class="avatar">BK</div><div><b>Student Workspace</b><small>Individual project</small></div></div>
+    </div>
+  </aside>
+
+  <main class="main" id="overview">
+    <header class="topbar">
+      <button class="menu" id="menuButton" aria-label="Open menu">☰</button>
+      <div class="crumb">Workspace <span>/</span> <b>Overview</b></div>
+      <div class="top-right"><span id="today"></span><div class="avatar">BK</div></div>
+    </header>
+
+    <section class="welcome">
+      <div><p class="eyebrow">STUDENT WORKSPACE</p><h1>Welcome back, Brijesh <span>✦</span></h1><p class="muted">Your academic life, organized in one place.</p></div>
+      <a class="button" href="#tasks">＋ Add a task</a>
+    </section>
+
+    <section class="stats">
+      <article class="stat"><div class="stat-label">Attendance <span class="bubble purple">◷</span></div><strong id="attendanceValue">82%</strong><small>Current semester</small><div class="bar"><i id="attendanceBar" style="width:82%"></i></div></article>
+      <article class="stat"><div class="stat-label">Pending tasks <span class="bubble blue">✓</span></div><strong id="pendingValue">02</strong><small>Keep moving forward</small></article>
+      <article class="stat"><div class="stat-label">Study notes <span class="bubble orange">▤</span></div><strong>08</strong><small>Sample library items</small></article>
+      <article class="stat"><div class="stat-label">Next exam <span class="bubble green">▣</span></div><strong>12 <small>days</small></strong><small>Data Structures · Demo</small></article>
+    </section>
+
+    <section class="grid">
+      <article class="panel" id="attendance">
+        <div class="panel-head"><div><p class="eyebrow">YOUR PROGRESS</p><h2>Attendance tracker</h2></div><span class="pill">Live calculation</span></div>
+        <div class="attendance-layout">
+          <div class="ring" id="attendanceRing"><div><strong id="ringValue">82%</strong><small>Overall</small></div></div>
+          <div class="attendance-info"><h3 id="attendanceStatus">You're doing well!</h3><p>Track your attended classes and keep an eye on your semester percentage.</p><div class="legend"><span>● Present</span><b id="presentCount">41 / 50 classes</b></div></div>
+        </div>
+        <form id="attendanceForm" class="attendance-form">
+          <label for="attended">Attended classes</label><input id="attended" type="number" min="0" value="41" required>
+          <label for="total">Total classes</label><input id="total" type="number" min="1" value="50" required>
+          <button class="button secondary" type="submit">Update attendance</button>
+        </form>
+        <p class="feedback" id="attendanceFeedback" aria-live="polite">Your data is stored by the local backend.</p>
+      </article>
+
+      <article class="panel" id="tasks">
+        <div class="panel-head"><div><p class="eyebrow">STAY PRODUCTIVE</p><h2>My tasks</h2></div><span class="pill" id="taskCount">3 tasks</span></div>
+        <form id="taskForm" class="task-form"><input id="taskInput" maxlength="120" placeholder="Add a new task..." required><button class="button" aria-label="Add task">＋</button></form>
+        <ul class="task-list" id="taskList"><li class="empty">Loading tasks...</li></ul>
+      </article>
+
+      <article class="panel" id="notes">
+        <div class="panel-head"><div><p class="eyebrow">YOUR LIBRARY</p><h2>Study notes</h2></div><button class="link-button" id="addNote">＋ Add note</button></div>
+        <div class="notes-list" id="notesList">
+          <div class="note"><span class="file purple">PDF</span><div><b>Data Structures – Unit 1</b><small>Computer Science · Sample</small></div></div>
+          <div class="note"><span class="file blue">DOC</span><div><b>HTML & CSS Quick Revision</b><small>Web Development · Sample</small></div></div>
+          <div class="note"><span class="file orange">PDF</span><div><b>Digital Logic Fundamentals</b><small>Computer Organization · Sample</small></div></div>
+        </div>
+        <p class="feedback">Notes are sample UI entries in this first version.</p>
+      </article>
+
+      <article class="panel" id="exams">
+        <div class="panel-head"><div><p class="eyebrow">PLAN AHEAD</p><h2>Upcoming exams</h2></div><span class="pill">Demo schedule</span></div>
+        <div class="exam"><div class="exam-date"><b>17</b><small>DEC</small></div><div><b>Data Structures</b><small>10:00 AM · Room 204</small></div><span class="exam-kind">Theory</span></div>
+        <div class="exam"><div class="exam-date blue-date"><b>21</b><small>DEC</small></div><div><b>Digital Electronics</b><small>02:00 PM · Room 108</small></div><span class="exam-kind">Theory</span></div>
+        <div class="exam"><div class="exam-date orange-date"><b>05</b><small>JAN</small></div><div><b>Programming Lab</b><small>11:00 AM · Lab 3</small></div><span class="exam-kind">Practical</span></div>
+      </article>
+    </section>
+
+    <section class="panel assistant" id="assistant">
+      <div class="assistant-icon">✦</div><div><p class="eyebrow">NEXT DEVELOPMENT PHASE</p><h2>AI Study Assistant</h2><p>We will connect a real AI service after the core portal is working.</p></div>
+      <span class="coming">Coming soon</span>
+    </section>
+    <footer>© 2026 Smart Campus <span>Built as an individual student project.</span></footer>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
